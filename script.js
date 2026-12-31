@@ -35,3 +35,34 @@ document.addEventListener('keydown', (event) => {
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const revealTargets = document.querySelectorAll(
+  '.section-heading, .care-grid article, .treatment-card, .condition-card, ' +
+  '.all-treatment-grid article, .all-treatment-cta, .journey-intro, ' +
+  '.journey-steps article, .homevisit-art, .homevisit-copy, .about-copy, ' +
+  '.about-portrait, .video-card, .testimonial-card, .contact-layout > div'
+);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (revealTargets.length && !reduceMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('has-scroll-reveal');
+
+  revealTargets.forEach((element) => {
+    const siblingIndex = [...element.parentElement.children].indexOf(element);
+    element.style.setProperty('--reveal-delay', `${Math.min(siblingIndex, 5) * 120}ms`);
+    element.classList.add('scroll-reveal');
+  });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -36px 0px'
+  });
+
+  revealTargets.forEach((element) => revealObserver.observe(element));
+} else {
+  revealTargets.forEach((element) => element.classList.add('is-visible'));
+}
