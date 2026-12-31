@@ -6,9 +6,11 @@ The expanded conditions section uses credited public rehabilitation images from 
 
 ## Publish with GitHub Pages
 
-1. Push this repository to GitHub.
-2. Open the repository’s **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the branch containing these files and choose **/(root)** as the folder, then save.
+This repository includes a GitHub Actions workflow that publishes the static site whenever a commit reaches `main`.
 
-GitHub will show the published site URL on the Pages settings screen. All asset links are relative, so they also work when the site is published from a project subpath.
+1. Open **Settings → Pages** in the GitHub repository.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Push the latest commit to `main` (or run **Deploy site to GitHub Pages** from the **Actions** tab).
+4. Wait for the workflow to finish. The site URL is `https://physioakush.github.io/physio/`.
+
+All asset links are relative, so they work at the repository’s Pages subpath. The workflow uploads the static files directly; no package install or build command is needed.
